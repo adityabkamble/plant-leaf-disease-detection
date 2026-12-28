@@ -54,3 +54,17 @@ def make_sample(kind):
         for x, y in [(80, 100), (130, 150), (170, 95), (105, 165), (190, 145), (65, 150)]:
             draw.ellipse([x - 18, y - 14, x + 18, y + 14], fill=(130, 80, 35))
     return img
+
+_orig_analyse = analyse_image
+
+
+def analyse_image(image):  # noqa: F811 - thresholds relative to leaf area
+    result = _orig_analyse(image)
+    s = result['shares']
+    leaf = s['green'] + s['yellow'] + s['brown']
+    if leaf > 0.05 and (s['brown'] + s['dark']) / leaf > 0.12:
+        result['label'] = 'Possible leaf spot / necrosis'
+        result['advice'] = ['Remove badly affected leaves', 'Avoid wetting foliage', 'Check for fungal leaf-spot and consult a local agronomist']
+    elif leaf > 0.05 and s['yellow'] / leaf > 0.35:
+        result['label'] = 'Yellowing (chlorosis)'
+    return result
