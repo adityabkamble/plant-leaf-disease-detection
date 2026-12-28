@@ -31,3 +31,7 @@ if image is not None:
     st.subheader('Suggested next steps')
     for step in result['advice']:
         st.write('-', step)
+from metrics import DISCLAIMER
+st.divider()
+st.warning(DISCLAIMER)
+st.caption('Metrics: no held-out accuracy/F1 is claimed for this demo until evaluate.py is run on a labelled test set; metrics.py computes accuracy, per-class precision/recall/F1 and confusion counts from true/predicted labels.')
