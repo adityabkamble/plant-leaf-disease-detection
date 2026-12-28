@@ -27,3 +27,5 @@ leaf. No trained weights are committed because the dataset is large;
 accuracy claims require training and evaluating on held-out data.
 ## CNN update
 The live demo now also runs a real pre-trained MobileNetV2 CNN via ONNX Runtime (`cnn.py`), 38 PlantVillage classes, top-3 predictions with confidence. Weights: `onnx-community/mobilenet_v2_1.0_224-plant-disease-identification-ONNX` (original `linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification`), downloaded from Hugging Face on first use and cached; not committed, and not trained by the author. No accuracy is claimed here - evaluate on held-out data before quoting numbers. `train.py` remains the author's own MobileNetV2 transfer-learning pipeline. Synthetic sample leaves are out-of-distribution for the CNN, so sample predictions may be unreliable; use a real leaf photo.
+## Screenshot
+![Live app](https://image.thum.io/get/width/900/https://adityabkamble-plant-leaf.streamlit.app/)
