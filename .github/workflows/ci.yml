@@ -8,6 +8,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest numpy Pillow
-      - run: python -m py_compile app.py leaf_analysis.py train.py
+      - run: pip install pytest numpy Pillow requests
+      - run: python -m py_compile app.py leaf_analysis.py train.py cnn.py
       - run: python -m pytest test_leaf.py -q
